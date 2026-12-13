@@ -1,0 +1,93 @@
+--- original/memory.cpp
++++ memdiag/memory.cpp
+@@ -152,6 +152,38 @@
+ 
+ std::atomic<u32> g_recovered_protect_count{0};
+ std::atomic<u32> g_recovered_protect_address{0};
++#if REX_PLATFORM_MAC
++// QA only. No allocations, logs, or permission changes in the fault path.
++struct HostPageDiag {
++  std::atomic<u32> read_faults{0}, write_faults{0}, arm{0}, unwatch{0}, no_unprotect{0};
++};
++constexpr u32 kDiagPageShift = 14;
++std::array<HostPageDiag, 1u << (32-kDiagPageShift)> g_host_page_diag{};
++void RecordHostPageDiag(u32 address, bool write) {
++  auto& d=g_host_page_diag[address>>kDiagPageShift];
++  (write?d.write_faults:d.read_faults).fetch_add(1,std::memory_order_relaxed);
++}
++void ReportHostPageDiag() {
++  std::vector<std::pair<u32,u32>> hot;
++  std::array<u64,16> alias_counts{};
++  u64 reads=0,writes=0;
++  for(u32 i=0;i<g_host_page_diag.size();++i){
++    auto& d=g_host_page_diag[i];
++    auto r=d.read_faults.load(std::memory_order_relaxed);
++    auto w=d.write_faults.load(std::memory_order_relaxed);
++    if(r||w){hot.emplace_back(r+w,i);reads+=r;writes+=w;alias_counts[(i<<kDiagPageShift)>>28]+=r+w;}
++  }
++  std::sort(hot.begin(),hot.end(),std::greater<>());
++  REXSYS_WARN("MWPageQA unique_host_pages={} reads={} writes={}",hot.size(),reads,writes);
++  for(u32 a=0;a<16;++a)if(alias_counts[a])REXSYS_WARN("MWPageQA alias={:X} count={}",a,alias_counts[a]);
++  for(size_t j=0;j<std::min<size_t>(20,hot.size());++j){
++    auto [total,i]=hot[j];auto& d=g_host_page_diag[i];
++    REXSYS_WARN("MWPageQA page={:08X} total={} r={} w={} arm={} clear={} clear_no_unprotect={}",
++       i<<kDiagPageShift,total,d.read_faults.load(),d.write_faults.load(),d.arm.load(),d.unwatch.load(),d.no_unprotect.load());
++  }
++}
++#endif
++
+ 
+ u32 DescribeCrashAddress(u64 host_address, std::span<char> out) {
+   constexpr u64 kGuestAddressSpace = u64{1} << 32;
+@@ -251,6 +283,10 @@
+   }
+ 
+   rex::platform::ExceptionHandler::Uninstall(OnAccessViolation, this);
++#if REX_PLATFORM_MAC
++  if(system_page_size_==(1u<<kDiagPageShift))ReportHostPageDiag();
++#endif
++
+ 
+   physical_memory_invalidation_callbacks_.clear();
+ 
+@@ -642,6 +678,10 @@
+   if (heap->ReapplyHostPageAccess(host_address, is_write)) {
+     g_recovered_protect_count.fetch_add(1, std::memory_order_relaxed);
+     g_recovered_protect_address.store(virtual_address, std::memory_order_relaxed);
++#if REX_PLATFORM_MAC
++    if(system_page_size_==(1u<<kDiagPageShift))RecordHostPageDiag(virtual_address,is_write);
++#endif
++
+     return true;
+   }
+ 
+@@ -2171,6 +2211,11 @@
+             (page_flags_block.notify_on_invalidation & page_flags_bit) == 0) {
+           protect_system_page = true;
+           page_flags_block.notify_on_invalidation |= page_flags_bit;
++#if REX_PLATFORM_MAC
++          if(system_page_size_==(1u<<kDiagPageShift))
++            g_host_page_diag[(heap_base_+i*system_page_size_)>>kDiagPageShift].arm.fetch_add(1,std::memory_order_relaxed);
++#endif
++
+         }
+       }
+     }
+@@ -2337,6 +2382,17 @@
+     }
+   }
+ 
++#if REX_PLATFORM_MAC
++  if(system_page_size_==(1u<<kDiagPageShift)){
++    for(u32 i=system_page_first;i<=system_page_last;++i){
++      if(system_page_flags_[i>>6].notify_on_invalidation & (u64(1)<<(i&63))){
++        auto& d=g_host_page_diag[(heap_base_+i*system_page_size_)>>kDiagPageShift];
++        d.unwatch.fetch_add(1,std::memory_order_relaxed);
++        if(!unprotect)d.no_unprotect.fetch_add(1,std::memory_order_relaxed);
++      }
++    }
++  }
++#endif
+   for (u32 i = block_index_first; i <= block_index_last; ++i) {
+     u64 mask = 0;
+     if (i == block_index_first) {
