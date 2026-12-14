@@ -7,6 +7,13 @@ APP="$OUT/NFSMW2012 Converter.app"
 [[ ! -e "$APP" ]] || { echo "Output already exists"; exit 1; }
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp -R resources/. "$APP/Contents/Resources/"
+if [[ -d ../licenses ]]; then
+  cp -R ../licenses "$APP/Contents/Resources/Notices"
+elif [[ -d licenses ]]; then
+  cp -R licenses "$APP/Contents/Resources/Notices"
+else
+  echo "Missing license notices"; exit 1
+fi
 cat > "$APP/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
