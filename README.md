@@ -20,12 +20,12 @@ These are development observations, not guarantees for other hardware. The curre
 
 ## Release status — December 14, 2026
 
-**The public repository remains a source preview, not an official downloadable playable release.** The private Chinese/English AppKit converter R2 has passed local validation; its interface and conversion source are now publicly available under [`converter/`](converter/README.md). It accepts a compatible original Xbox 360 ISO and builds a native ARM64 app with direct Metal rendering. Apple Command Line Tools are required. The game and ISO are not included.
+**The public repository remains a source preview, not an official downloadable playable release.** The [public R3 bilingual converter installer](converter/README.md) is now available. It imports user-supplied compatible ISO, official SDK and matching Metal driver, which is not included. The complete private converter R2 passed local validation. It accepts a compatible original Xbox 360 ISO and builds a native ARM64 app with direct Metal rendering. Apple Command Line Tools are required. The game and ISO are not included.
 
 - Clean-directory build: 205/205 tasks completed; game bundle signature verified before and after launch.
 - Runtime observed: 1280×720 Metal surface, 55,713 registered functions, 6,336 command buffers during the bounded fresh-start test.
 - Actual gameplay footage includes a race results screen. 1440p60 refers to video capture/export, not guaranteed game performance.
-- The public binary distribution is pending explicit permission for the NFSMWiOS bridge and final distribution review. No full playable download is currently offered.
+- The public binary distribution is pending explicit permission for the NFSMWiOS bridge and final distribution review. No bundled playable download is currently offered; R3 is a standalone converter requiring the matching driver.
 
 ## Architecture and upstream
 
@@ -35,6 +35,8 @@ These are development observations, not guarantees for other hardware. The curre
 - [Xenia](https://github.com/xenia-project/xenia), upstream Xbox 360 emulator technology.
 
 ## Included
+
+- [**Download R3 converter installer**](https://raw.githubusercontent.com/hankaiyanh-dot/NFSMW2012-Recomp/main/converter/releases/Install-NFSMW2012-R3.command) — see [requirements and instructions](converter/README.md).
 
 - [`converter/`](converter/README.md): bilingual native AppKit interface, ISO preflight, local build scripts and build templates (source preview; required runtime artifacts excluded).
 - [`docs/ALPHA-R2-PREVIEW.md`](docs/ALPHA-R2-PREVIEW.md): R2 preview and validation notes.
