@@ -20,7 +20,7 @@ These are development observations, not guarantees for other hardware. The curre
 
 ## Release status — December 14, 2026
 
-**The public repository remains a source preview, not an official downloadable playable release.** A private Chinese/English AppKit converter is being finalized. It accepts a compatible original Xbox 360 ISO and builds a native ARM64 app with direct Metal rendering. Apple Command Line Tools are required. The game and ISO are not included.
+**The public repository remains a source preview, not an official downloadable playable release.** The private Chinese/English AppKit converter R2 has passed local validation; its interface and conversion source are now publicly available under [`converter/`](converter/README.md). It accepts a compatible original Xbox 360 ISO and builds a native ARM64 app with direct Metal rendering. Apple Command Line Tools are required. The game and ISO are not included.
 
 - Clean-directory build: 205/205 tasks completed; game bundle signature verified before and after launch.
 - Runtime observed: 1280×720 Metal surface, 55,713 registered functions, 6,336 command buffers during the bounded fresh-start test.
@@ -36,6 +36,8 @@ These are development observations, not guarantees for other hardware. The curre
 
 ## Included
 
+- [`converter/`](converter/README.md): bilingual native AppKit interface, ISO preflight, local build scripts and build templates (source preview; required runtime artifacts excluded).
+- [`docs/ALPHA-R2-PREVIEW.md`](docs/ALPHA-R2-PREVIEW.md): R2 preview and validation notes.
 - `patches/`: selected ReXGlue and XeniOS runtime changes and diagnostic patch; read the notes before applying.
 - `tools/`: standalone read-only performance diagnostics and screenshot comparison source.
 - `docs/`: known issues, upstream revisions, scope and licensing notes.
