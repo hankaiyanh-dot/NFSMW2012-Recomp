@@ -18,6 +18,8 @@ final class Controller: NSObject, NSApplicationDelegate {
     var window:NSWindow!
     var iso:URL?
     var destination:URL?
+    var driver:URL?
+    var sdk:URL?
     var generated:URL?
     var process:Process?
     var logHandle:FileHandle?
@@ -32,6 +34,10 @@ final class Controller: NSObject, NSApplicationDelegate {
     let log=NSTextView()
     var selectISO:NSButton!
     var selectDest:NSButton!
+    var selectDriver:NSButton!
+    var selectSDK:NSButton!
+    let driverLabel=NSTextField(labelWithString:"")
+    let sdkLabel=NSTextField(labelWithString:"")
     let interfaceLang=NSPopUpButton()
     let gameLanguageLabel=NSTextField(labelWithString:"")
     let instructions=NSTextField(wrappingLabelWithString:"")
@@ -45,11 +51,15 @@ final class Controller: NSObject, NSApplicationDelegate {
         localize()
     }
     func localize(){
-        instructions.stringValue=L("选择自己拥有的 Xbox 360 ISO，生成原生 Mac 游戏。需要 macOS 15+ 及 Apple Command Line Tools。","Choose your own Xbox 360 ISO to build a native Mac game. Requires macOS 15+ and Apple Command Line Tools.")
+        instructions.stringValue=L("导入合法取得的原版 ISO、SDK ZIP 与匹配 Metal 驱动。需要 macOS 15+、Apple Command Line Tools、CMake 与 Ninja。","Import your own lawful ISO, matching SDK ZIP and Metal driver. Requires macOS 15+, Apple Command Line Tools, CMake and Ninja.")
         interfaceLabel.stringValue=L("界面语言","Interface")
         gameLanguageLabel.stringValue=L("游戏语言","Game language")
         selectISO.title=L("1. 选择 ISO…","1. Choose ISO…")
-        selectDest.title=L("2. 选择输出位置…","2. Choose destination…")
+        selectDriver.title=L("2. 导入 Metal 驱动…","2. Import Metal driver…")
+        selectSDK.title=L("3. 导入 ReXGlue SDK ZIP…","3. Import ReXGlue SDK ZIP…")
+        selectDest.title=L("4. 选择输出位置…","4. Choose destination…")
+        driverLabel.stringValue=driver?.path ?? L("未选择驱动（不随工具提供）","No driver selected (not included)")
+        sdkLabel.stringValue=sdk?.path ?? L("未选择 SDK ZIP","No SDK ZIP selected")
         isoLabel.stringValue=iso?.path ?? L("尚未选择 ISO","No disc selected")
         destLabel.stringValue=destination?.path ?? L("尚未选择输出目录","No destination selected")
         start.title=L("一键转换","Convert")
@@ -63,11 +73,11 @@ final class Controller: NSObject, NSApplicationDelegate {
         }
     }
     func applicationDidFinishLaunching(_ notification:Notification) {
-        window=NSWindow(contentRect:NSRect(x:0,y:0,width:720,height:650),styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
-        window.title="NFSMW2012 · Metal Converter v0.1.0-alpha"
+        window=NSWindow(contentRect:NSRect(x:0,y:0,width:740,height:820),styleMask:[.titled,.closable,.miniaturizable,.resizable],backing:.buffered,defer:false)
+        window.title="NFSMW2012 · Metal Converter v0.1.0-alpha R3"
         let forced=CommandLine.arguments.dropFirst().first
         english = forced == "--english" || (forced != "--chinese" && (UserDefaults.standard.string(forKey:"InterfaceLanguage") ?? (Locale.preferredLanguages.first?.hasPrefix("zh")==true ? "zh":"en"))=="en")
-        window.minSize=NSSize(width:660,height:620)
+        window.minSize=NSSize(width:680,height:760)
         let content=NSView();window.contentView=content
         let stack=NSStackView();stack.orientation = .vertical;stack.alignment = .leading;stack.spacing=13
         stack.translatesAutoresizingMaskIntoConstraints=false;content.addSubview(stack)
@@ -86,6 +96,10 @@ final class Controller: NSObject, NSApplicationDelegate {
         ui.addArrangedSubview(interfaceLabel);ui.addArrangedSubview(interfaceLang);ui.addArrangedSubview(NSView());add(ui)
         selectISO=NSButton(title:"1. 选择 ISO / Choose ISO…",target:self,action:#selector(pickISO));add(selectISO)
         isoLabel.lineBreakMode = .byTruncatingMiddle;isoLabel.textColor = .secondaryLabelColor;add(isoLabel)
+        selectDriver=NSButton(title:"Import Metal driver",target:self,action:#selector(pickDriver));add(selectDriver)
+        driverLabel.lineBreakMode = .byTruncatingMiddle;driverLabel.textColor = .secondaryLabelColor;add(driverLabel)
+        selectSDK=NSButton(title:"Import SDK ZIP",target:self,action:#selector(pickSDK));add(selectSDK)
+        sdkLabel.lineBreakMode = .byTruncatingMiddle;sdkLabel.textColor = .secondaryLabelColor;add(sdkLabel)
         selectDest=NSButton(title:"2. 选择输出位置 / Destination…",target:self,action:#selector(pickDest));add(selectDest)
         destLabel.lineBreakMode = .byTruncatingMiddle;destLabel.textColor = .secondaryLabelColor;add(destLabel)
         let row=NSStackView();row.orientation = .horizontal;row.spacing=10
@@ -111,19 +125,21 @@ final class Controller: NSObject, NSApplicationDelegate {
     }
     @objc func pickISO(){let p=NSOpenPanel();p.canChooseDirectories=false;p.canChooseFiles=true;p.allowsMultipleSelection=false;p.message=L("请选择自己拥有的 Xbox 360 ISO","Choose your own Xbox 360 ISO");if p.runModal() == .OK {iso=p.url;isoLabel.stringValue=iso!.path;refresh()}}
     @objc func pickDest(){let p=NSOpenPanel();p.canChooseDirectories=true;p.canChooseFiles=false;p.canCreateDirectories=true;p.message=L("请选择输出目录","Choose the output folder");if p.runModal() == .OK{destination=p.url;destLabel.stringValue=destination!.path;refresh()}}
-    func refresh(){start.isEnabled=iso != nil && destination != nil && process == nil}
+    @objc func pickDriver(){let p=NSOpenPanel();p.canChooseDirectories=false;p.canChooseFiles=true;p.allowsMultipleSelection=false;p.message=L("选择合法取得的匹配 Metal 驱动","Choose your lawfully obtained compatible Metal driver");if p.runModal() == .OK{driver=p.url;localize();refresh()}}
+    @objc func pickSDK(){let p=NSOpenPanel();p.canChooseDirectories=false;p.canChooseFiles=true;p.allowsMultipleSelection=false;p.message=L("选择官方 ReXGlue SDK 0.14.0 mac-arm64 ZIP","Choose official ReXGlue SDK 0.14.0 mac-arm64 ZIP");if p.runModal() == .OK{sdk=p.url;localize();refresh()}}
+    func refresh(){start.isEnabled=iso != nil && driver != nil && sdk != nil && destination != nil && process == nil}
     func append(_ s:String){log.textStorage?.append(NSAttributedString(string:s,attributes:[.font:NSFont.monospacedSystemFont(ofSize:10,weight:.regular)]));log.scrollToEndOfDocument(nil)}
     @objc func convert(){
-        guard let iso=iso,let dir=destination,process==nil else{return}
+        guard let iso=iso,let driver=driver,let sdk=sdk,let dir=destination,process==nil else{return}
         let formatter=DateFormatter();formatter.dateFormat="yyyyMMdd-HHmmss"
         let stem="NFSMW2012-Alpha-"+formatter.string(from:Date())
         let out=dir.appendingPathComponent(stem,isDirectory:true)
         generated=nil;play.isEnabled=false;reveal.isEnabled=false
-        let p=backend(["--iso",iso.path,"--output",out.path,"--language",lang.indexOfSelectedItem==0 ? "tc":"en"])
+        let p=backend(["--iso",iso.path,"--driver",driver.path,"--sdk-zip",sdk.path,"--output",out.path,"--language",lang.indexOfSelectedItem==0 ? "tc":"en"])
         let logfile=dir.appendingPathComponent(stem+".log")
         FileManager.default.createFile(atPath:logfile.path,contents:nil);logHandle=try? FileHandle(forWritingTo:logfile)
         let pipe=Pipe();p.standardOutput=pipe;p.standardError=pipe
-        log.string="";phase="working";localize();progress.startAnimation(nil);start.isEnabled=false;selectISO.isEnabled=false;selectDest.isEnabled=false;lang.isEnabled=false;process=p
+        log.string="";phase="working";localize();progress.startAnimation(nil);start.isEnabled=false;selectISO.isEnabled=false;selectDest.isEnabled=false;selectDriver.isEnabled=false;selectSDK.isEnabled=false;lang.isEnabled=false;process=p
         pipe.fileHandleForReading.readabilityHandler={ [weak self] handle in
             let data=handle.availableData;if data.isEmpty{handle.readabilityHandler=nil;return}
             self?.logHandle?.write(data)
@@ -131,13 +147,13 @@ final class Controller: NSObject, NSApplicationDelegate {
         }
         p.terminationHandler={ [weak self] task in DispatchQueue.main.async{
             guard let self=self else{return};pipe.fileHandleForReading.readabilityHandler=nil
-            self.logHandle?.closeFile();self.logHandle=nil;self.process=nil;self.progress.stopAnimation(nil);self.selectISO.isEnabled=true;self.selectDest.isEnabled=true;self.lang.isEnabled=true
+            self.logHandle?.closeFile();self.logHandle=nil;self.process=nil;self.progress.stopAnimation(nil);self.selectISO.isEnabled=true;self.selectDest.isEnabled=true;self.selectDriver.isEnabled=true;self.selectSDK.isEnabled=true;self.lang.isEnabled=true
             let app=out.appendingPathComponent("NFSMW2012 Metal.app")
             if task.terminationStatus==0 && FileManager.default.fileExists(atPath:app.path){self.generated=app;self.phase="complete";self.localize();self.play.isEnabled=true;self.reveal.isEnabled=true;self.append(self.L("\n游戏已就绪。\n","\nGame is ready.\n"))}
             else{self.phase="error";self.localize();self.append(self.L("\n请检查 ISO 或安装 Apple Command Line Tools（xcode-select --install）。\n日志：","\nCheck the ISO and Apple Command Line Tools (xcode-select --install).\nLog: ")+logfile.path+"\n")}
             self.refresh()
         }}
-        do{try p.run()}catch{process=nil;progress.stopAnimation(nil);phase="error";localize();append("\(error)\n");selectISO.isEnabled=true;selectDest.isEnabled=true;lang.isEnabled=true;refresh()}
+        do{try p.run()}catch{process=nil;progress.stopAnimation(nil);phase="error";localize();append("\(error)\n");selectISO.isEnabled=true;selectDest.isEnabled=true;selectDriver.isEnabled=true;selectSDK.isEnabled=true;lang.isEnabled=true;refresh()}
     }
     @objc func launchGame(){if let u=generated{NSWorkspace.shared.open(u)}}
     @objc func showOutput(){if let u=generated{NSWorkspace.shared.activateFileViewerSelecting([u])}}
