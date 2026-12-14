@@ -9,14 +9,23 @@ This is an unofficial, independent, source-only development snapshot, **not a do
 | Area | Evidence |
 | --- | --- |
 | CPU | Native ARM64 ahead-of-time recompilation via ReXGlue |
-| Graphics | Direct Metal backend adapted from XeniOS / the NFSMWiOS bridge; Vulkan fallback |
-| Metal gameplay | Open-world driving and race entry/runtime verified, race finish not yet verified |
+| Graphics | Direct Metal backend adapted from XeniOS / the NFSMWiOS bridge (native Metal is the release target) |
+| Metal gameplay | Open-world driving, race completion and results screen verified on the private build; locally regenerated app tested by project owner |
 | Vulkan gameplay | Completed a race, saved and reloaded progress |
 | Performance | Prior Apple Silicon test: about 30 FPS in world/races, 60 FPS in menus |
 | Localization | Built-in Traditional Chinese text verified; no Simplified Chinese or Chinese voice claim |
 | Resolution | 1x internal rendering stable enough for preview; 2x experiment not ready |
 
 These are development observations, not guarantees for other hardware. The current public subset cannot launch the game by itself.
+
+## Release status — December 14, 2026
+
+**The public repository remains a source preview, not an official downloadable playable release.** A private Chinese/English AppKit converter is being finalized. It accepts a compatible original Xbox 360 ISO and builds a native ARM64 app with direct Metal rendering. Apple Command Line Tools are required. The game and ISO are not included.
+
+- Clean-directory build: 205/205 tasks completed; game bundle signature verified before and after launch.
+- Runtime observed: 1280×720 Metal surface, 55,713 registered functions, 6,336 command buffers during the bounded fresh-start test.
+- Actual gameplay footage includes a race results screen. 1440p60 refers to video capture/export, not guaranteed game performance.
+- The public binary distribution is pending explicit permission for the NFSMWiOS bridge and final distribution review. No full playable download is currently offered.
 
 ## Architecture and upstream
 
@@ -32,11 +41,11 @@ These are development observations, not guarantees for other hardware. The curre
 - `docs/`: known issues, upstream revisions, scope and licensing notes.
 - `licenses/`: retained license notices from the relevant upstream trees.
 
-The build still requires user-supplied, legally obtained game media and additional locally generated components. Reproduction from a clean checkout is **not yet validated**. Do not download or redistribute copyrighted game files.
+The build still requires user-supplied, legally obtained game media and additional locally generated components. A private, standalone native AppKit converter has successfully generated an ARM64 game bundle from a matching user-supplied ISO in a fresh directory with a clean HOME and minimal PATH. This was tested on one Mac, not a second machine or a clean operating system. The complete converter is **not yet available publicly**. Do not download or redistribute copyrighted game files.
 
 ## 中文说明
 
-这是《极品飞车17：最高通缉》（2012，Xbox 360版）面向 Apple Silicon macOS 的静态重编译研究项目。当前公开内容仅为开发预览源码，含部分运行时补丁、诊断工具与技术说明。私有开发版已实现 ARM64 原生运行、直接 Metal 渲染、开放世界驾驶与繁体中文界面；Metal 完整赛事结算、60FPS驾驶、2K/4K内部渲染和图形正确性仍待完善。Vulkan 回退版已验证整场赛事和存档恢复。
+这是《极品飞车17：最高通缉》（2012，Xbox 360版）面向 Apple Silicon macOS 的静态重编译研究项目。当前公开内容仅为开发预览源码，含部分运行时补丁、诊断工具与技术说明。私有开发版已实现 ARM64 原生运行、直接 Metal 渲染、开放世界驾驶与繁体中文界面；Metal 实机赛事及结算已录制，独立转换器也已在全新路径完成构建、启动测试，项目作者已确认新生成游戏的实际游玩体验无明显问题。60FPS驾驶、2K/4K内部渲染和不同 Mac 的兼容性不作保证。Vulkan 回退版已验证整场赛事和存档恢复。
 
 不附带游戏本体、镜像、原游戏程序或由原程序生成的代码。请勿将本项目视作正式发行的游戏或开箱即用的安装包。
 
