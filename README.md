@@ -4,6 +4,10 @@ Experimental static recompilation research for **Need for Speed: Most Wanted (20
 
 This is an unofficial, independent, source-only development snapshot, **not a downloadable game or a complete reproducible installer**. It does not include any proprietary game assets, original executables, generated game code, compiled game modules, or saves. No affiliation with or endorsement by Electronic Arts or Criterion is implied.
 
+## December 15, 2026 — R4.4 offline conversion research update
+
+The [R4.4 source-only research update](docs/R4.4-PORTABLE-PREVIEW.md) and [guest-code section validator](tools/guest_section.py) are now available. A private 117.39 MB installer completed local ISO conversion in a sandbox without network or access to Apple CLT, but a linker regression prevents verified clean shutdown. **The full portable installer is not released.** Prior private 60 FPS controlled driving and memory improvements are documented in the update; gameplay parity of the new compiler output remains unverified.
+
 ## Current private development milestones
 
 | Area | Evidence |
