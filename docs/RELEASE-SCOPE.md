@@ -1,6 +1,6 @@
 # Release review
 
-Status: initial public source snapshot. This is a limited source preview rather than all private development code.
+This page describes the public source tree. The [R4.4 Alpha installer](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v0.2.2-alpha-r4.4) is a separate download. The source preview alone cannot reproduce that ZIP.
 
 Included in this snapshot:
 - ReXGlue runtime patches under the upstream notice.
@@ -10,7 +10,7 @@ Included in this snapshot:
 
 Excluded:
 - Disc, XEX, generated guest C++, translated binaries, assets, caches, save data, game screenshots, and all old repository history.
-- NFSMWiOS bridge sources and derived files pending clarification of redistribution permission. The pinned reference archive has license notices for ReXGlue and XeniOS-derived portions, but no verified blanket license for the bridge.
+- NFSMWiOS bridge sources and derived files.
 - Build scripts that assume private absolute paths or require unavailable artifacts.
 - Proprietary Apple toolchains and bundled third-party binaries.
 
