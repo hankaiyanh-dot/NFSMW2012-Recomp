@@ -1,0 +1,34 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Need for Speed: Most Wanted (2012)",
+  "system": "Xbox 360",
+  "type": "recomp",
+  "project": "NFSMW2012 Recomp",
+  "status": "released",
+  "targets": [
+    "macOS"
+  ],
+  "toolchain": "ReXGlue",
+  "approach": "Static recompilation to native ARM64 with direct Metal rendering and MetalFX spatial upscaling",
+  "maintainers": [
+    {
+      "name": "hankaiyanh-dot",
+      "link": "https://github.com/hankaiyanh-dot"
+    }
+  ],
+  "links": [
+    {
+      "label": "Official website",
+      "url": "https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/"
+    },
+    {
+      "label": "Releases",
+      "url": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases"
+    },
+    {
+      "label": "Support",
+      "url": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues"
+    }
+  ],
+  "notes": "Public offline converter; compatible original Xbox 360 ISO required. No game included. macOS maintenance; iOS and Android not released. Public source preview cannot reproduce the full installer."
+}
