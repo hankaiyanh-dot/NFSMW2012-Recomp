@@ -10,6 +10,8 @@
 
 Unofficial offline converter for Need for Speed: Most Wanted (2012), Xbox 360 edition, using static recompilation for native ARM64 execution and direct Metal rendering. No game is included; supply your own compatible original ISO.
 
+[FAQ / 常见问题](docs/R5.0-MAC-GUIDE.md#faq--常见问题) · [Media compatibility / 镜像兼容性](docs/R5.0-MAC-GUIDE.md#media-compatibility--镜像兼容性) · [Media kit / 宣传资料](docs/MEDIA-KIT.md)
+
 ## Features / 功能
 
 - Native ARM64, direct Metal, MetalFX spatial upscaling
