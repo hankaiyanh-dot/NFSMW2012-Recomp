@@ -21,6 +21,10 @@ title: "[Bug] "
 - ISO 平台和大小、语言；不要提供下载链接 / ISO platform and size, language; do not link to a game download:
 - 30/60 FPS、实际窗口尺寸、MetalFX、AA、锐化、AF、键鼠或手柄 / FPS, drawable, graphics options, input:
 
+- Media ID / Title ID（如可获取 / if available）:
+- 镜像校验失败时的模块 SHA-256 报错 / Exact module SHA-256 error if media validation fails:
+- 是否首次安装、转换是否完成 / First install and conversion completed?:
+
 ## 可选证据 / Optional evidence
 
 Attach a short redacted log, macOS crash excerpt or screenshot. Remove names, account identifiers, personal paths and sensitive data. Never upload an ISO, game binary, game assets or a save. For a freeze, note whether the Metal HUD, menus and controls still respond.
