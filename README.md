@@ -1,6 +1,6 @@
 # NFSMW2012 Recomp · Apple Silicon
 
-**[下载 R5.0 Mac Final / Download ZIP · 130.89 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v5.0.0/NFSMW2012-Installer-R5.0-Mac-Final.zip)** · [正式发行 / Release](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v5.0.0) · [安装与配置 / Setup](docs/R5.0-MAC-GUIDE.md) · [更新日志 / Changelog](docs/R5.0-MAC-CHANGELOG.md) · [反馈 / Issues](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues)
+**[下载 R5.0 Mac Final / Download ZIP · 130.89 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v5.0.0/NFSMW2012-Installer-R5.0-Mac-Final.zip)** · [项目官网 / Website](https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/) · [正式发行 / Release](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v5.0.0) · [安装与配置 / Setup](docs/R5.0-MAC-GUIDE.md) · [更新日志 / Changelog](docs/R5.0-MAC-CHANGELOG.md) · [反馈 / Issues](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues)
 
 macOS 主开发阶段已结束，进入维护模式。请从 Releases 下载已发布的安装器，不要下载自动生成的 Source code。R5.0 Mac Final 是最后的功能版本名称，不代表所有稳定性项目通过。现有历史版本保留。
 
