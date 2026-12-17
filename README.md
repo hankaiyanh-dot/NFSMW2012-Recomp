@@ -17,6 +17,12 @@ Unofficial offline converter for Need for Speed: Most Wanted (2012), Xbox 360 ed
 - Graphics settings, AA, sharpening, anisotropic filtering, save support
 - English and Traditional Chinese
 
+## Download channels / 下载渠道
+
+R5.0 is the current standalone offline installer. The repository's Homebrew Cask still installs the legacy R3 converter, not R5.0. For the current release, use the ZIP linked above. / 当前推荐直接下载 R5.0 ZIP；仓库内 Homebrew Cask 仍为旧版 R3，不等同于 R5.0。
+
+Official R5.0 ZIP SHA-256: `99614aafeb6d421709631be476b708f06438cd281094c6174f028adaa2c2c9ba`.
+
 ## Installation / 安装
 
 1. Download the R5.0 installer ZIP from Releases, not the automatic Source code archive.
