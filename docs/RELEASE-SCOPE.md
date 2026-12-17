@@ -1,6 +1,6 @@
 # Release review
 
-This page describes the public source preview, not the separate release assets. This tree does not reproduce the R5.0 Mac Final installer either. The [R4.4 Alpha installer](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v0.2.2-alpha-r4.4) is a separate download. The source preview alone cannot reproduce that ZIP.
+This page describes the public source preview, not the separate release assets. This tree does not reproduce the R5.0 Mac Final installer either. The [R5.0 Mac Final installer](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v5.0.0) is the current release. The [R4.4 Alpha installer](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v0.2.2-alpha-r4.4) is a separate download. The source preview alone cannot reproduce that ZIP.
 
 Included in this snapshot:
 - ReXGlue runtime patches under the upstream notice.
