@@ -1,64 +1,67 @@
 # NFSMW2012 Recomp · Apple Silicon
 
-**[下载 R5.0 Mac Final / Download ZIP · 130.89 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v5.0.0/NFSMW2012-Installer-R5.0-Mac-Final.zip)** · [项目官网 / Website](https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/) · [正式发行 / Release](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v5.0.0) · [安装与配置 / Setup](docs/R5.0-MAC-GUIDE.md) · [更新日志 / Changelog](docs/R5.0-MAC-CHANGELOG.md) · [反馈 / Issues](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues)
+[![Latest release](https://img.shields.io/github/v/release/hankaiyanh-dot/NFSMW2012-Recomp)](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS%20ARM64-blue) ![Renderer](https://img.shields.io/badge/renderer-Metal%20%2B%20MetalFX-purple)
 
-macOS 主开发阶段已结束，进入维护模式。请从 Releases 下载已发布的安装器，不要下载自动生成的 Source code。R5.0 Mac Final 是最后的功能版本名称，不代表所有稳定性项目通过。现有历史版本保留。
+**Latest public release / 最新公开发行：R5.0 Mac Final (v5.0.0) — 2026-12-17**
 
-Active macOS feature development has ended. This project is now in maintenance mode. Download the published installer from Releases, not the auto-generated Source code ZIP. R5.0 Mac Final denotes the end of feature development, not a claim that all stability gates passed.
+**[下载 R5.0 / Download installer ZIP · 130.89 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v5.0.0/NFSMW2012-Installer-R5.0-Mac-Final.zip)** · [Release notes](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest) · [Website](https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/) · [安装指南 / Setup](docs/R5.0-MAC-GUIDE.md) · [Changelog](docs/R5.0-MAC-CHANGELOG.md)
 
-### 历史下载与说明 / Previous release
+《极品飞车17：最高通缉》Xbox 360 版的非官方离线转换工具，原生 ARM64、直接 Metal 渲染。不含游戏，需自备兼容原版 ISO。
 
-**[下载 R4.4 Alpha · Download ZIP · 117.39 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v0.2.2-alpha-r4.4/NFSMW2012-Installer-R4.4-Alpha.zip)**  |  [版本说明 · Release notes](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v0.2.2-alpha-r4.4)  |  [反馈问题 · Report a bug](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=bug_report.md)
+Unofficial offline converter for Need for Speed: Most Wanted (2012), Xbox 360 edition, using static recompilation for native ARM64 execution and direct Metal rendering. No game is included; supply your own compatible original ISO.
 
-《极品飞车17：最高通缉》Xbox 360 版的非官方离线转换工具。请自备合法兼容的原版 ISO。安装包不含游戏。
+## Features / 功能
 
-An unofficial offline converter for the Xbox 360 edition of *Need for Speed: Most Wanted (2012)*. It uses static recompilation for native ARM64 execution and renders through Metal. Bring your own legally obtained, compatible disc image.
+- Native ARM64, direct Metal, MetalFX spatial upscaling
+- Offline conversion with bundled tools; keyboard and controller options
+- Graphics settings, AA, sharpening, anisotropic filtering, save support
+- English and Traditional Chinese
 
-> [!WARNING]
-> **Alpha** · 退出时可能卡死。请先备份存档，保存完成后再退出。  
-> The game may hang on exit. Back up saves before testing and let saving finish before quitting.
+## Installation / 安装
 
-## 安装指南 · Installation
+1. Download the R5.0 installer ZIP from Releases, not the automatic Source code archive.
+2. Extract and open the installer. Select a compatible Xbox 360 ISO and a new output directory.
+3. Wait for offline conversion, then launch the generated NFSMW2012 Metal.app. Keep the ISO accessible during play.
+4. Back up saves before upgrading. See the [full guide](docs/R5.0-MAC-GUIDE.md).
 
-| 项目 / Requirement | R4.4 Alpha |
+下载 R5.0 安装包并解压，运行安装器，选择兼容 Xbox 360 ISO 和新输出目录。转换完成后打开生成的游戏 App，游玩期间保留 ISO，升级前备份存档。
+
+| Requirement / 配置 | R5.0 |
 | --- | --- |
-| Mac | Apple Silicon · macOS 15+ 目标版本 / target |
-| 空间 / Free space | 至少 5 GiB，另加 ISO / 5 GiB minimum, excluding the ISO |
-| 默认设置 / Defaults | 窗口模式 · Windowed · 30 FPS |
-| 实验选项 / Experimental | 60 FPS · MetalFX 720p → 1440p |
-| 游戏语言 / Game languages | 繁體中文 · English |
+| Platform | Apple Silicon ARM64 |
+| macOS | 15+ build target; tested on 27.2.1 only |
+| Free space | At least 5 GiB excluding ISO |
+| ISO | Compatible Xbox 360 original disc image; installer validation required |
 
-### 中文
+## Verified results / 实测
 
-1. 下载并解压 **NFSMW2012-Installer-R4.4-Alpha.zip**。GitHub 自动生成的 Source code 压缩包无法代替安装器。
-2. 打开解压后的安装器，选择兼容的 Xbox 360 原版 ISO。
-3. 选择有足够空间的输出目录，开始本地转换。此版内置 Zig、Python 和运行时依赖。
-4. 转换完成后，打开输出目录中生成的游戏 App。游玩时请保持 ISO 可访问，外置盘不要拔出。
+| Metric | Result |
+| --- | --- |
+| Average FPS (720p) | 59.98 |
+| 1% low | 46.93 FPS |
+| Peak physical memory | 2.130 GiB |
+| Offline conversion | 200/200 units, 124.66 s |
+| Automated tests | 40/40 passed |
+| ARM64 binaries checked | 21 |
+| Save reload | 22,460 SP |
 
-### English
+FPS and memory are from a 51-second matched race-entry/start window on one developer Mac, not a full-session or cross-machine guarantee. An earlier FsD build completed a race; the final converted app reloaded its save successfully.
 
-1. Extract **NFSMW2012-Installer-R4.4-Alpha.zip**. Choose the installer ZIP under Assets. GitHub’s source archives contain only the public source preview.
-2. Open the installer and select your compatible original Xbox 360 ISO.
-3. Choose an output folder with enough free space and start the offline conversion. R4.4 bundles Zig, Python and runtime dependencies.
-4. Launch the generated app in the output folder. Keep the ISO accessible during play, including any external drive that holds it.
+## Known issues / 已知问题
 
-<details>
-<summary>核对下载文件 · Verify SHA-256</summary>
+Rare invalid task callback crashes, occasional long frames, stalled rendering, unresponsive menus and missing/incorrect geometry remain possible. Continuous 60-minute driving, physical 4K and a second clean Mac have not been verified. R5.0 is a public maintenance release, not a claim of full stability.
 
-在 ZIP 所在文件夹运行以下命令。若摘要不一致，请停止安装并重新下载。  
-Run this in the download folder. If the digest differs, stop and download a fresh copy.
+仍可能出现偶发闪退、长帧、渲染卡住、菜单无响应及局部模型异常。未验证连续60分钟实驾、物理4K和第二台纯净Mac。
 
-```sh
-shasum -a 256 NFSMW2012-Installer-R4.4-Alpha.zip
-```
+## Roadmap / 维护计划
 
-Expected SHA-256 · 预期值
+- macOS: maintenance and demand-driven updates. With active player feedback, aim for weekly minor updates and monthly major updates where justified; with few players, monthly maintenance; without active players, monthly review. Critical bugs take priority.
+- iOS ARM64: next development focus.
+- Android ARM64: planned after iOS.
 
-```text
-f5d085a14c9496ea4ffa3a8557b744a221c87b893fc126ce918e61d3ffb95f43
-```
+Mac 版按玩家活跃度调整更新频率：活跃时每周小更新、每月大更新（视实际需求）；用户较少时每月维护，无活跃用户时每月检查。严重问题优先处理。下一阶段重点为 iOS，之后计划 Android。
 
-</details>
+[Report reproducible bugs / 反馈问题](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=bug_report.md)
 
 ## 实机画面 · R3 gameplay
 
@@ -68,16 +71,13 @@ f5d085a14c9496ea4ffa3a8557b744a221c87b893fc126ce918e61d3ffb95f43
 
 <a href="https://www.youtube.com/watch?v=ac3Zfpd7y0g&amp;t=19s"><img width="32%" alt="R3 video preview 1" src="https://i.ytimg.com/vi/ac3Zfpd7y0g/hq1.jpg"></a> <a href="https://www.youtube.com/watch?v=ac3Zfpd7y0g&amp;t=38s"><img width="32%" alt="R3 video preview 2" src="https://i.ytimg.com/vi/ac3Zfpd7y0g/hq2.jpg"></a> <a href="https://www.youtube.com/watch?v=ac3Zfpd7y0g&amp;t=57s"><img width="32%" alt="R3 video preview 3" src="https://i.ytimg.com/vi/ac3Zfpd7y0g/hq3.jpg"></a>
 
-画面取自 R3 宣传片，点击小图可跳转至对应片段附近。R4.4 更换了编译工具链，实际表现可能不同。  
-These previews come from the earlier R3 video. R4.4 uses a different toolchain and may perform differently.
+画面取自 R3 宣传片，点击小图可跳转至对应片段附近。当前 R5.0 的实际表现可能不同。  
+These previews come from the earlier R3 video. R5.0 may perform differently.
 
-## 已知问题 · Testing status
 
-仅在开发者的一台 Mac（macOS 27.2.1）上完成隔离转换测试。R4.4 已进入标题画面和城市车辆展示，仍有局部模型缺失、偶发卡顿和退出异常。完整赛事、存档重载及其他 Mac 的兼容性待验证。
+## Previous releases / 历史版本
 
-The isolated conversion test ran on one Mac with macOS 27.2.1. R4.4 reached the title screen and city showcase. Missing geometry, stalls and exit hangs remain known issues. Full races, save reloads and other Macs still need testing.
-
-[提交反馈 · Report a bug](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=bug_report.md) · [已有问题 · Search issues](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues) · [R4.4 technical notes](docs/R4.4-PORTABLE-PREVIEW.md)
+[R4.4 Alpha](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v0.2.2-alpha-r4.4) · [All releases](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases)
 
 ## Source and credits
 
