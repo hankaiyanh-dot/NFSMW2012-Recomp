@@ -1,33 +1,28 @@
 ---
 name: "Bug report · 故障反馈"
-about: "Report an installation, graphics, gameplay or exit issue · 安装、画面、游玩或退出问题"
+about: "Report install, rendering, performance, save, crash or exit issues · 安装、画面、性能、存档、闪退或退出问题"
 title: "[Bug] "
 ---
 
-<!-- English or Chinese is welcome. 中英文均可。 -->
-## What happened? / 问题现象
+<!-- 中英文均可 / Chinese or English is welcome. Search open issues before posting. -->
 
-- Expected / 预期结果
-- Actual / 实际结果（请附报错原文）
-- Frequency / 复现频率
+## 问题和复现 / Problem and reproduction
 
-## Steps to reproduce / 复现步骤
+- 发生时间、频率和预期结果 / Time, frequency, expected behavior:
+- 实际表现与准确报错 / Actual behavior and exact error:
+- 复现步骤、赛事／路段、冲线前后 / Reproduction steps, race/road, before or after finish:
+- 若退出：主动退出、后台卡住还是闪退？/ Was it a requested quit, freeze, or crash?
+- 降到 720p 并关闭增强画质后是否还会发生？/ Does it reproduce at 720p with graphics enhancements disabled?
 
-1. 
-2. 
-3. 
+## 环境 / Setup
 
-## Setup / 测试环境
+- 安装包名、版本、SHA-256 是否匹配 / Asset name, version, checksum match:
+- Mac 芯片、内存、macOS 版本 / Mac chip, RAM, macOS version:
+- ISO 平台和大小、语言；不要提供下载链接 / ISO platform and size, language; do not link to a game download:
+- 30/60 FPS、实际窗口尺寸、MetalFX、AA、锐化、AF、键鼠或手柄 / FPS, drawable, graphics options, input:
 
-- Installer version and filename / 安装包版本与文件名
-- Mac model, chip, memory / Mac 型号、芯片、内存
-- macOS version / 系统版本
-- Game region and language / 游戏地区与语言
-- FPS, resolution, MetalFX, window mode / 帧率、分辨率、MetalFX、窗口模式
-- Stage or race name / 出错阶段或赛事名
+## 可选证据 / Optional evidence
 
-## Optional evidence / 可选附件
+Attach a short redacted log, macOS crash excerpt or screenshot. Remove names, account identifiers, personal paths and sensitive data. Never upload an ISO, game binary, game assets or a save. For a freeze, note whether the Metal HUD, menus and controls still respond.
 
-Attach a short log excerpt or screenshot after removing names, personal paths and account details. Do not upload game files, ISOs or saves.
-
-请先遮盖姓名、个人路径和账号信息，再附关键日志或截图。请勿上传游戏文件、ISO 或存档。
+可附删去敏感信息的短日志、崩溃片段或截图。请勿上传 ISO、游戏代码、游戏素材或存档。卡住时请分别说明性能面板、菜单和操作是否仍响应。

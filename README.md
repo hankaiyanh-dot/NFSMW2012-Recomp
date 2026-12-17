@@ -1,5 +1,13 @@
 # NFSMW2012 Recomp · Apple Silicon
 
+**[发行与下载 / Releases and downloads](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases)** · [R5.0 安装与配置 / Setup](docs/R5.0-MAC-GUIDE.md) · [更新日志 / Changelog](docs/R5.0-MAC-CHANGELOG.md)
+
+macOS 主开发阶段已结束，进入维护模式。请从 Releases 下载已发布的安装器，不要下载自动生成的 Source code。R5.0 Mac Final 是最后的功能版本名称，不代表所有稳定性项目通过。现有历史版本保留。
+
+Active macOS feature development has ended. This project is now in maintenance mode. Download the published installer from Releases, not the auto-generated Source code ZIP. R5.0 Mac Final denotes the end of feature development, not a claim that all stability gates passed.
+
+### 历史下载与说明 / Previous release
+
 **[下载 R4.4 Alpha · Download ZIP · 117.39 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v0.2.2-alpha-r4.4/NFSMW2012-Installer-R4.4-Alpha.zip)**  |  [版本说明 · Release notes](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v0.2.2-alpha-r4.4)  |  [反馈问题 · Report a bug](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=bug_report.md)
 
 《极品飞车17：最高通缉》Xbox 360 版的非官方离线转换工具。请自备合法兼容的原版 ISO。安装包不含游戏。
