@@ -1,0 +1,42 @@
+{
+  "name": "NFSMW2012 Recomp — iOS Beta",
+  "identifier": "dev.nfsmw2012.source.ios.sidestore",
+  "sourceURL": "https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/ios/source-sidestore.json",
+  "apps": [
+    {
+      "name": "NFSMW2012 Recomp V7.4 (iOS 18)",
+      "bundleIdentifier": "dev.nfsmw2012.ios.v74coreqa18",
+      "developerName": "hankaiyanh-dot",
+      "localizedDescription": "Unofficial unsigned iOS beta. Compatible legally acquired Xbox 360 disc image required. Physical iPhone installation and performance, native 30 FPS and 60-minute driving are not verified. See GitHub release notes.",
+      "iconURL": "https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/ios/icon.png",
+      "versions": [
+        {
+          "version": "7.4",
+          "date": "2026-12-29T17:19:13Z",
+          "downloadURL": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS18-Core-QA-unsigned.ipa",
+          "size": 25730165,
+          "minOSVersion": "18.0",
+          "localizedDescription": "Public Beta. Simulator-only result; unsigned. SHA-256: 046a4f8d0ccb385159d11b1de1761c90968a2abad21ba37ea040cc86fddff3e9"
+        }
+      ]
+    },
+    {
+      "name": "NFSMW2012 Recomp V7.4 (iOS 26)",
+      "bundleIdentifier": "dev.nfsmw2012.ios.v74coreqa26",
+      "developerName": "hankaiyanh-dot",
+      "localizedDescription": "Unofficial unsigned iOS beta. Compatible legally acquired Xbox 360 disc image required. Physical iPhone installation and performance, native 30 FPS and 60-minute driving are not verified. See GitHub release notes.",
+      "iconURL": "https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/ios/icon.png",
+      "versions": [
+        {
+          "version": "7.4",
+          "date": "2026-12-29T17:19:13Z",
+          "downloadURL": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS26-Core-QA-unsigned.ipa",
+          "size": 25744832,
+          "minOSVersion": "26.0",
+          "localizedDescription": "Public Beta. Simulator-only result; unsigned. SHA-256: 53b8245e08a79a0b7323510e7019ec407b7b2f500560aeddc3df933d4c626f79"
+        }
+      ]
+    }
+  ],
+  "news": []
+}
