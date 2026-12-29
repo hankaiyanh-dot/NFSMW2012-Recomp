@@ -6,7 +6,8 @@
   "project": "NFSMW2012 Recomp",
   "status": "released",
   "targets": [
-    "macOS"
+    "macOS",
+    "iOS"
   ],
   "toolchain": "ReXGlue",
   "approach": "Static recompilation to native ARM64 with direct Metal rendering and MetalFX spatial upscaling",
@@ -28,7 +29,11 @@
     {
       "label": "Support",
       "url": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues"
+    },
+    {
+      "label": "iOS V7.4 Public Beta",
+      "url": "https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v7.4.0-beta"
     }
   ],
-  "notes": "Public offline converter; compatible original Xbox 360 ISO required. No game included. macOS maintenance; iOS and Android not released. Public source preview cannot reproduce the full installer."
+  "notes": "macOS R5.0 public offline converter; compatible original Xbox 360 ISO required. iOS V7.4 Public Beta is an unsigned ARM64 technical preview (iOS18/26 build targets, Simulator tested only, physical iPhone and 60-minute drive unverified). Android not released. Public source preview cannot reproduce the full installer. Original disc image and assets are not included."
 }

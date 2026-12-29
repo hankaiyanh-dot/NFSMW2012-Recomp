@@ -1,0 +1,86 @@
+name: iOS device report / iPhone 真机测试反馈
+description: Report a real-device result for the V7.4 beta; installation failures are welcome.
+title: '[iOS] device / OS / build'
+labels: ['ios-compatibility']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not upload game ISO files, saves, signing certificates, account details, or personal information.**
+        Report what you personally tested. A failure is useful; do not treat Simulator guest FPS as iPhone native display FPS.
+  - type: input
+    id: device
+    attributes:
+      label: Device model / 机型
+      placeholder: iPhone model (no serial number or UDID)
+    validations:
+      required: true
+  - type: input
+    id: ios_version
+    attributes:
+      label: iOS version / 系统版本
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: Build / 安装包
+      options:
+        - V7.4 iOS 18 target
+        - V7.4 iOS 26 target
+    validations:
+      required: true
+  - type: input
+    id: signing
+    attributes:
+      label: Signing and install method / 签名与安装方式
+      description: Tool and version, no account credentials, certificate or profile file.
+    validations:
+      required: true
+  - type: dropdown
+    id: startup
+    attributes:
+      label: Result / 运行情况
+      options:
+        - Signing or installation failed
+        - Installed but launch failed
+        - Launches but ISO loading failed
+        - Opens world / driving begins
+        - Race finished
+        - Tested save write and restart readback
+    validations:
+      required: true
+  - type: textarea
+    id: reproducibility
+    attributes:
+      label: Reproduction and settings / 复现与设置
+      placeholder: Steps, original compatible disc region/media ID if known, graphics settings, control/audio behavior, errors.
+    validations:
+      required: true
+  - type: textarea
+    id: performance
+    attributes:
+      label: Actual native display performance / 真机原生性能（可选）
+      description: Measured average FPS, 1% low, P99 ms, frame generation disabled, method/collection window, resolution, device temperature and memory if available. Leave empty if not measured.
+  - type: input
+    id: duration
+    attributes:
+      label: Active foreground driving duration / 有效连续驾驶时长（分钟）
+      description: Separate idle/menu time; report actual measured duration.
+  - type: textarea
+    id: save_race
+    attributes:
+      label: Race, reward, save and restart / 赛事、奖励、存档和重启（可选）
+      description: Distinguish genuine race finish, new reward, save write and actual restart/readback.
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized logs or screenshots / 脱敏日志与截图（可选）
+      description: Remove private paths, user IDs, accounts and sensitive material. Do not upload game files.
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Test record integrity / 数据真实性
+      options:
+        - label: I am reporting an actual result and have omitted personal identifiers / 本报告为真实结果且不含个人标识。
+          required: true

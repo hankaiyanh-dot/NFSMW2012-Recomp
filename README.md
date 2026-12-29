@@ -1,16 +1,24 @@
-# NFSMW2012 Recomp · Apple Silicon
+# NFSMW2012 Recomp · macOS & iOS ARM64
 
-[![Latest release](https://img.shields.io/github/v/release/hankaiyanh-dot/NFSMW2012-Recomp)](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS%20ARM64-blue) ![Renderer](https://img.shields.io/badge/renderer-Metal%20%2B%20MetalFX-purple)
+[![Latest release](https://img.shields.io/github/v/release/hankaiyanh-dot/NFSMW2012-Recomp)](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20iOS%20ARM64-blue) ![Renderer](https://img.shields.io/badge/renderer-Metal%20%2B%20MetalFX-purple)
 
-**Latest public release / 最新公开发行：R5.0 Mac Final (v5.0.0) — 2026-12-17**
+**Latest macOS release / macOS 最新正式发行：R5.0 Mac Final (v5.0.0) — 2026-12-17**
 
 **[下载 R5.0 / Download installer ZIP · 130.89 MB](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v5.0.0/NFSMW2012-Installer-R5.0-Mac-Final.zip)** · [Release notes](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/latest) · [Website](https://hankaiyanh-dot.github.io/NFSMW2012-Recomp/) · [安装指南 / Setup](docs/R5.0-MAC-GUIDE.md) · [Changelog](docs/R5.0-MAC-CHANGELOG.md)
 
-《极品飞车17：最高通缉》Xbox 360 版的非官方离线转换工具，原生 ARM64、直接 Metal 渲染。不含游戏，需自备兼容原版 ISO。
+R5.0 Mac 版是《极品飞车17：最高通缉》Xbox 360 版的非官方离线转换工具，原生 ARM64、直接 Metal 渲染。不含游戏，需自备兼容原版 ISO。
 
-Unofficial offline converter for Need for Speed: Most Wanted (2012), Xbox 360 edition, using static recompilation for native ARM64 execution and direct Metal rendering. No game is included; supply your own compatible original ISO.
+R5.0 Mac is an unofficial offline converter for Need for Speed: Most Wanted (2012), Xbox 360 edition, using static recompilation for native ARM64 execution and direct Metal rendering. No game is included; supply your own compatible original ISO.
 
-[FAQ / 常见问题](docs/R5.0-MAC-GUIDE.md#faq--常见问题) · [Media compatibility / 镜像兼容性](docs/R5.0-MAC-GUIDE.md#media-compatibility--镜像兼容性) · [Media kit / 宣传资料](docs/MEDIA-KIT.md)
+## iOS V7.4 Public Beta / iOS 技术预览
+
+**[iOS V7.4 Pre-release / 预发行说明](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v7.4.0-beta)** · [iOS 18+ IPA](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS18-Core-QA-unsigned.ipa) · [iOS 26+ IPA](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS26-Core-QA-unsigned.ipa) · [安装指南 / Installation](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/V7.4-iOS-Installation-zh-en.md) · [SHA-256](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/SHA256SUMS.txt) · [真机反馈 / Device feedback](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=ios-compatibility.yml)
+
+未签名、需自备合法兼容 Xbox 360 ISO；两份为不同构建目标及独立 Bundle ID，iPhone 真机未经验证。iOS Simulator 对应版本完成真实赛事，23.60 Native Guest FPS、1% Low 15.32、P99 53.39ms；30 FPS 和连续60分钟目标未达。本次是 Pre-release，不影响 R5.0 Mac Final。
+
+Unsigned; use your own legally acquired compatible Xbox 360 ISO. Different deployment targets and bundle IDs. No physical iPhone validation. Native guest performance in the completed Simulator race was 23.60 FPS / 15.32 FPS 1% low / 53.39 ms P99. Neither native 30 FPS nor 60-minute driving targets are met. The pre-release does not supersede macOS R5.0.
+
+[iOS FAQ / iOS 常见问题](docs/V7.4-IOS-FAQ.md) · [macOS FAQ](docs/R5.0-MAC-GUIDE.md#faq--常见问题) · [Media compatibility / 镜像兼容性](docs/R5.0-MAC-GUIDE.md#media-compatibility--镜像兼容性) · [Media kit / 宣传资料](docs/MEDIA-KIT.md)
 
 ## Features / 功能
 
@@ -64,10 +72,10 @@ Rare invalid task callback crashes, occasional long frames, stalled rendering, u
 ## Roadmap / 维护计划
 
 - macOS: maintenance and demand-driven updates. With active player feedback, aim for weekly minor updates and monthly major updates where justified; with few players, monthly maintenance; without active players, monthly review. Critical bugs take priority.
-- iOS ARM64: next development focus.
+- iOS ARM64: V7.4 Public Beta; physical-device feedback and compatibility review, no promised new development schedule.
 - Android ARM64: planned after iOS.
 
-Mac 版按玩家活跃度调整更新频率：活跃时每周小更新、每月大更新（视实际需求）；用户较少时每月维护，无活跃用户时每月检查。严重问题优先处理。下一阶段重点为 iOS，之后计划 Android。
+Mac 版按玩家活跃度调整更新频率：活跃时每周小更新、每月大更新（视实际需求）；用户较少时每月维护，无活跃用户时每月检查。严重问题优先处理。iOS V7.4 已进入实测反馈阶段，不承诺新的开发周期；Android 为后续计划。
 
 [Report reproducible bugs / 反馈问题](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=bug_report.md)
 
