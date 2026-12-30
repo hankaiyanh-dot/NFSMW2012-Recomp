@@ -15,3 +15,7 @@ Excluded:
 - Proprietary Apple toolchains and bundled third-party binaries.
 
 Upstream license notices are retained without changing their attribution. Project-authored standalone tools and patch contributions are offered under BSD-3-Clause, alongside preserved upstream notices. No claim of permission to distribute EA's game or derivative executable code.
+
+## iOS V7.4 Public Beta
+
+The [iOS beta release](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v7.4.0-beta) provides two unsigned IPA builds and separate open-source notices and relink materials. The public tree is not a complete reproducible iOS build. See the release notes for the scope of the LGPL materials and isolated relink validation; physical-device signing and installation remain unverified. The original game ISO and assets are not included.
