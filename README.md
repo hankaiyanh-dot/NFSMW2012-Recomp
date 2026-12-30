@@ -103,6 +103,10 @@ The public tree contains selected patches, diagnostic tools and a [legacy R3 con
 
 Independent, noncommercial fan project. No affiliation with EA or Criterion. Thanks to the Zig and Python Build Standalone contributors.
 
+## Development approach / 开发方式
+
+Human project direction, acceptance criteria and release decisions, with AI-assisted coding, debugging, QA scripting and documentation. Reported results come from actual recorded tests; estimates and unverified device results are labeled separately. / 由项目负责人确定目标、验收标准与发行决定，AI 辅助实现、调试、测试脚本及文档；性能数据来自记录的实测，未验证设备与估计值单独标注。
+
 ## Architecture and upstream
 
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), revision `54dc932a01b044847f022810a6abbb9d4f8ca4d4`.
