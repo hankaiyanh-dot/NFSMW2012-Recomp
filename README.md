@@ -10,6 +10,16 @@ R5.0 Mac 版是《极品飞车17：最高通缉》Xbox 360 版的非官方离线
 
 R5.0 Mac is an unofficial offline converter for Need for Speed: Most Wanted (2012), Xbox 360 edition, using static recompilation for native ARM64 execution and direct Metal rendering. No game is included; supply your own compatible original ISO.
 
+## Choose your platform / 选择平台
+
+| Platform | Recommended download | Status |
+| --- | --- | --- |
+| Apple Silicon Mac | [R5.0 installer ZIP](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v5.0.0) | Current macOS release |
+| iPhone, iOS 18+ | [V7.4 iOS 18 IPA](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS18-Core-QA-unsigned.ipa) | Unsigned beta; device testing needed |
+| iPhone, iOS 26+ | [V7.4 iOS 26 IPA](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS26-Core-QA-unsigned.ipa) | Optional alternate target; no proven performance advantage |
+
+[Device compatibility / 设备兼容性](docs/DEVICE-COMPATIBILITY.md)
+
 ## iOS V7.4 Public Beta / iOS 技术预览
 
 **[iOS V7.4 Pre-release / 预发行说明](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/tag/v7.4.0-beta)** · [iOS 18+ IPA](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS18-Core-QA-unsigned.ipa) · [iOS 26+ IPA](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/NFSMW2012-V7.4-iOS26-Core-QA-unsigned.ipa) · [安装指南 / Installation](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/V7.4-iOS-Installation-zh-en.md) · [SHA-256](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/releases/download/v7.4.0-beta/SHA256SUMS.txt) · [真机反馈 / Device feedback](https://github.com/hankaiyanh-dot/NFSMW2012-Recomp/issues/new?template=ios-compatibility.yml)
@@ -22,7 +32,7 @@ Unsigned; use your own legally acquired compatible Xbox 360 ISO. Different deplo
 
 [iOS FAQ / iOS 常见问题](docs/V7.4-IOS-FAQ.md) · [macOS FAQ](docs/R5.0-MAC-GUIDE.md#faq--常见问题) · [Media compatibility / 镜像兼容性](docs/R5.0-MAC-GUIDE.md#media-compatibility--镜像兼容性) · [Media kit / 宣传资料](docs/MEDIA-KIT.md)
 
-## Features / 功能
+## macOS features / Mac 功能
 
 - Native ARM64, direct Metal, MetalFX spatial upscaling
 - Offline conversion with bundled tools; keyboard and controller options
@@ -35,7 +45,7 @@ R5.0 is the current standalone offline installer. The repository's Homebrew Cask
 
 Official R5.0 ZIP SHA-256: `99614aafeb6d421709631be476b708f06438cd281094c6174f028adaa2c2c9ba`.
 
-## Installation / 安装
+## macOS installation / Mac 安装
 
 1. Download the R5.0 installer ZIP from Releases, not the automatic Source code archive.
 2. Extract and open the installer. Select a compatible Xbox 360 ISO and a new output directory.
